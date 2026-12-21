@@ -14,3 +14,7 @@ Use the arrow keys or the menu to move through everything in order; on page 06 t
 - `script.pdf`: the final review script.
 
 Photographs belong to their credited photographers and publications.
+
+## Review day version
+
+The three-page presentation used at the final review on 10 December 2026 (01 The Project · 02 The Model · 03 The Installation) is kept unchanged in [`review/`](review/): https://ishika100603.github.io/Ishika/behind-the-render/review/
