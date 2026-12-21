@@ -17,7 +17,7 @@ Interactive art portfolio for **Muse Create**, built with vanilla HTML, CSS, and
 | [`relational-structures/`](relational-structures/) | Relational Structures | D3 network of materials and decisions |
 | [`geospatial/`](geospatial/) | Geospatial | Mapbox delivery network from Raipur |
 | [`interactive/`](interactive/) | Interactive | Visitor drawing canvas with Firebase gallery |
-| [`behind-the-render/`](behind-the-render/) | — | Behind the Render (Colloquium 2): project page and final review presentation |
+| [`behind-the-render/`](behind-the-render/) | — | Behind the Render (Colloquium 2): project website and final review presentation |
 | [`shared/`](shared/) | — | Navigation, chat, about panel, and shared styles |
 | [`chatbot-backend/`](chatbot-backend/) | — | Firebase Cloud Function for the portfolio assistant |
 
