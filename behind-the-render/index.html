@@ -869,6 +869,51 @@ body.filmplaying .pager{opacity:.25}
 #pages i{display:inline!important;font-style:normal;color:var(--faint);margin-right:5px}
 @media (max-height:760px){.xpg{padding-top:clamp(70px,11vh,100px)}.frm img{aspect-ratio:4/5}.built img{aspect-ratio:1/1}}
 @media (max-width:900px){.xpg{height:auto;min-height:100vh;overflow:visible}.xm,.poc,.dgrid,.rgrid{grid-template-columns:1fr}.pgrid{grid-template-columns:1fr 1fr}.strip{grid-template-columns:repeat(3,minmax(0,1fr))}.sysd{grid-template-columns:1fr}.ar{transform:rotate(90deg)}.nx{grid-template-columns:1fr}}
+/* precedents with images */
+.pcd{display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr);column-gap:clamp(12px,1.2vw,20px);align-content:start}
+.pcd>*:not(.pfig){grid-column:2}
+.pfig{grid-column:1;grid-row:1 / span 6;margin:0}
+.pfig img{width:100%;height:clamp(110px,19vh,220px);object-fit:cover;display:block;background:#111}
+.pfig figcaption{font-size:10.5px;line-height:1.35;color:var(--faint);margin-top:5px}
+.pfig figcaption i{font-style:italic}
+/* storyboard video */
+.sbv{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:clamp(18px,2.4vw,40px);align-items:start;min-height:0}
+.sbvid{position:relative;background:#000}
+.sbvid video{display:block;width:100%;max-height:52vh;object-fit:contain;background:#000}
+.sbx{position:absolute;top:10px;right:12px;font-size:12px;letter-spacing:.12em;color:var(--ink);background:rgba(0,0,0,.6);padding:3px 8px}
+.sbsteps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:clamp(3px,.7vh,8px)}
+.sbsteps li{display:grid;grid-template-columns:2.2em 7.2em minmax(0,1fr);gap:8px;align-items:baseline;padding:clamp(4px,.7vh,8px) 0;border-top:1px solid var(--rule);cursor:pointer;color:var(--mute);transition:color .4s}
+.sbsteps li i{font-style:normal;font-size:12px;color:var(--faint)}
+.sbsteps li b{font-weight:500;font-size:clamp(12px,.85vw,14px);color:var(--mute)}
+.sbsteps li span{font-size:clamp(12px,.85vw,14.5px);line-height:1.35}
+.sbsteps li.on{color:var(--ink)}.sbsteps li.on b,.sbsteps li.on i{color:var(--amber)}
+.sbnote{margin:clamp(14px,2.6vh,28px) 0 0;max-width:78ch;font-size:clamp(13px,.92vw,15.5px);line-height:1.55;color:var(--ink2)}
+.sbnote b{color:var(--ink);font-weight:500;margin-right:4px}
+/* proof of concept intro, page 01 */
+.pocintro{min-height:100vh;box-sizing:border-box;padding:clamp(84px,12vh,128px) var(--m) clamp(30px,5vh,56px);display:flex;flex-direction:column;justify-content:center}
+.pocin{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);column-gap:clamp(28px,4vw,72px);align-items:start}
+.pocin>.xk,.pocin>.xh,.pocin>.poclead,.pocin>.pocsteps,.pocin>.pocgo{grid-column:1}
+.pocin>.tested{grid-column:2;grid-row:1 / span 5;align-self:center}
+.poclead{font-size:clamp(15px,1.1vw,19px);line-height:1.55;color:var(--ink2);margin:0;max-width:40em}
+.pocsteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,22px);margin-top:clamp(18px,3.2vh,34px)}
+.pocsteps div{border-top:1px solid var(--rule);padding-top:8px}
+.pocsteps i{display:block;font-style:normal;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--amber)}
+.pocsteps b{display:block;font-weight:400;font-size:clamp(15px,1.1vw,19px);margin:4px 0 2px;color:var(--ink)}
+.pocsteps span{font-size:clamp(12px,.82vw,14px);color:var(--mute);line-height:1.4}
+.pocgo{margin-top:clamp(18px,3.2vh,34px);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+/* film page: tap hint and controls */
+#p2 .tapcue{position:absolute;left:50%;bottom:clamp(44px,8vh,80px);transform:translateX(-50%);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);background:rgba(0,0,0,.45);padding:6px 12px;cursor:pointer;transition:opacity .6s;z-index:5}
+#p2 .tapcue.off{opacity:0;pointer-events:none}
+#p2 .fctl{position:absolute;right:var(--m);bottom:clamp(40px,6vh,64px);display:flex;gap:8px;z-index:6;opacity:.85;transition:opacity .6s}
+#p2.playing .fctl{opacity:.35}#p2 .fctl:hover{opacity:1}
+#p2 .fctl button{font:inherit;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.25);padding:7px 12px;cursor:pointer}
+#p2 .fctl button:hover{border-color:var(--ink)}
+/* menu sub-items */
+#pages button.sub{font-size:.92em;color:var(--mute)}
+#pages button.sub[aria-current]{color:var(--ink)}
+@media (max-height:760px){.pfig img{height:clamp(90px,16vh,170px)}.sbvid video{max-height:46vh}.pocsteps{margin-top:12px}}
+@media (max-width:900px){.sbv,.pocin{grid-template-columns:1fr}.pocin>.tested{grid-column:1;grid-row:auto;margin-top:20px}.pcd{grid-template-columns:1fr}.pfig{grid-row:auto}.pcd>*:not(.pfig){grid-column:1}}
+.sbvid{justify-self:start;max-width:100%;width:fit-content}.sbvid video{width:auto;max-width:100%;height:auto}
 
 </style>
 </head>
@@ -879,22 +924,23 @@ body.filmplaying .pager{opacity:.25}
 <header id="top">
   <div id="mark" role="button" tabindex="0">Behind the Render <small>Kathputli Colony, New Delhi</small></div>
   <nav id="pages" aria-label="Pages">
-    <button data-p="1" aria-current="page"><i>01</i>Project</button>
+    <button data-p="1" data-s="top1" aria-current="page"><i>01</i>Project</button>
+    <button data-p="1" data-s="question" class="sub">Brief</button>
+    <button data-p="1" data-s="pocintro" class="sub">Proof of concept: timeline</button>
     <button data-p="2"><i>02</i>Model</button>
     <button data-p="3"><i>03</i>Installation</button>
     <button data-p="4"><i>04</i>Methods</button>
     <button data-p="5"><i>05</i>System</button>
     <button data-p="6"><i>06</i>Precedents</button>
     <button data-p="7"><i>07</i>Storyboard</button>
-    <button data-p="8"><i>08</i>Proof of concept</button>
-    <button data-p="9"><i>09</i>Data</button>
-    <button data-p="10"><i>10</i>Readings</button>
-    <button data-p="11"><i>11</i>Next</button>
+    <button data-p="8"><i>08</i>Data</button>
+    <button data-p="9"><i>09</i>Readings</button>
+    <button data-p="10"><i>10</i>Next</button>
   </nav>
 </header>
 <main id="p1" aria-label="The Project"></main>
 <section id="p2" class="hide" aria-label="The Model"></section>
-<section id="p3" class="hide" aria-label="The Installation"></section><section id="p4" class="hide xpage" aria-label="Methods"></section><section id="p5" class="hide xpage" aria-label="System"></section><section id="p6" class="hide xpage" aria-label="Precedents"></section><section id="p7" class="hide xpage" aria-label="Storyboard"></section><section id="p8" class="hide xpage" aria-label="Proof of concept"></section><section id="p9" class="hide xpage" aria-label="Data"></section><section id="p10" class="hide xpage" aria-label="Readings"></section><section id="p11" class="hide xpage" aria-label="Next"></section>
+<section id="p3" class="hide" aria-label="The Installation"></section><section id="p4" class="hide xpage" aria-label="Methods"></section><section id="p5" class="hide xpage" aria-label="System"></section><section id="p6" class="hide xpage" aria-label="Precedents"></section><section id="p7" class="hide xpage" aria-label="Storyboard"></section><section id="p8" class="hide xpage" aria-label="Data"></section><section id="p9" class="hide xpage" aria-label="Readings"></section><section id="p10" class="hide xpage" aria-label="Next"></section>
 <div id="lb" role="dialog" aria-modal="true"><button class="x" id="lbx">Close ✕</button><img alt=""><div class="c"></div></div>
 <div class="keys" id="keys"></div><div class="pager" id="pager" aria-live="polite">01 / 03</div>
 <div id="fallback"><div style="max-width:40em"><h1 style="font-size:48px">Behind the Render</h1><p style="color:var(--ink2)">This browser could not start WebGL, so the model and installation cannot be drawn. The Project page and all research remain available.</p></div></div>
@@ -2913,7 +2959,7 @@ P3.innerHTML=`<section class="inst3">
 window.INST={setView(){}};})();
 </script>
 <script>/* extra_pages.js */
-/* extra pages: 04 to 11, the GitHub submission items */
+/* extra pages: 04 to 10, the GitHub submission items */
 (function(){const F=window.F||(p=>p);const $=s=>document.getElementById(s);
 const st=k=>F('a/st'+k+'.jpg');
 
@@ -2976,61 +3022,65 @@ $('p5').innerHTML=`<section class="xpg">
 </section>`;
 
 /* 06 PRECEDENTS */
-const pc=(yr,t,who,rel,dif)=>`<div class="pcd"><div class="yr">${yr}</div><h3>${t}</h3><div class="who">${who}</div><p><b>Relates</b>${rel}</p><p><b>Differs</b>${dif}</p></div>`;
+const pc=(img,cr,yr,t,who,rel,dif)=>`<div class="pcd"><figure class="pfig"><img src="${F('a/'+img+'.jpg')}" alt="${t}"><figcaption>${cr}</figcaption></figure><div class="yr">${yr}</div><h3>${t}</h3><div class="who">${who}</div><p><b>Relates</b>${rel}</p><p><b>Differs</b>${dif}</p></div>`;
 $('p6').innerHTML=`<section class="xpg">
  <div class="xk">06 · Precedents</div>
  <h2 class="xh big">What the work learns from</h2>
  <div class="pgrid">
-  ${pc('2012','Covering Letter','Jitish Kallat','A letter that never arrived, projected on mist: absence made visible in light.','Mine projects measured spatial evidence, not one text.')}
-  ${pc('1997','Homes I Made','Zarina','Woodcut floor plans of lost homes, drawn from memory: the plan as testimony.','My plans come from dated imagery, with sources and scale.')}
-  ${pc('1999 on','Fabric houses','Do Ho Suh','Full-size translucent homes: buildings shown as their own ghosts.','He records one home he lived in; I reconstruct a settlement.')}
-  ${pc('ongoing','Ground Truth','Forensic Architecture with Zochrot','Historical aerial images used to prove the presence of Bedouin villages the state treats as illegal.','I add the developer\u2019s render as the object being answered.')}
-  ${pc('2013 on','Anti-Eviction Mapping Project','San Francisco Bay Area collective','Maps evictions with oral histories: displacement at city scale.','One site in depth, built from secondary sources.')}
-  ${pc('2018','Optical-trap display','Smalley et al., Nature','Draws images in air with a single trapped particle: true volume.','The research horizon for the installation, not yet buildable here.')}
+  ${pc('pr_kallat','Image: Hyperallergic','2012','Covering Letter','Jitish Kallat','A letter that never arrived, projected on mist: absence made visible in light.','Mine projects measured spatial evidence, not one text.')}
+  ${pc('pr_zarina','<i>Uncertain Time, Bonn 1971\u20131972</i>, from <i>Homes I Made</i>. Image: National Gallery of Art','1997','Homes I Made','Zarina','Woodcut floor plans of lost homes, drawn from memory: the plan as testimony.','My plans come from dated imagery, with sources and scale.')}
+  ${pc('pr_suh','Image: ArchitectureAU','1999 on','Fabric houses','Do Ho Suh','Full-size translucent homes: buildings shown as their own ghosts.','He records one home he lived in; I reconstruct a settlement.')}
+  ${pc('pr_fa','3D model of a stone house, al-Araqib. Image: Forensic Architecture, via urbanNext','2016 on','Ground Truth','Forensic Architecture with Zochrot','Historical aerial images used to prove the presence of Bedouin villages the state treats as illegal.','I add the developer\u2019s render as the object being answered.')}
+  ${pc('pr_aemp','Map from the Anti-Eviction Mapping Project. Image: antievictionmap.com','2013 on','Anti-Eviction Mapping Project','San Francisco Bay Area collective','Maps evictions with oral histories: displacement at city scale.','One site in depth, built from secondary sources.')}
+  ${pc('technique','Optical-trap display. Image: Smalley et al., <i>Nature</i>','2018','Optical-trap display','Smalley et al., Nature','Draws images in air with a single trapped particle: true volume.','The research horizon for the installation, not yet buildable here.')}
  </div>
  <p class="xnote">Readings behind the critique: John Berger, <i>Ways of Seeing</i> (1972), and Mimi Onuoha, <i>The Library of Missing Datasets</i> (2016).</p>
 </section>`;
 
-/* 07 STORYBOARD */
-const fr=(n,k,t,s)=>`<figure class="frm"><img src="${st(k)}" alt=""><figcaption><i>${n}</i><b>${t}</b>${s}</figcaption></figure>`;
-$('p7').innerHTML=`<section class="xpg">
+/* 07 STORYBOARD: the Review 2 storyboard video, played at double speed */
+const SB=[[0,'1950s','Open land beside the rail lines, just outside the city'],[1,'2012','The map gives way to satellite imagery and closes in on the colony'],[5,'2012 to 2017','A settlement of puppeteers, magicians and acrobats, home by home'],[8,'2014 to 2017','Families leave for a transit camp'],[10,'30 Oct 2017','The final demolition drive'],[14,'2014 to 2026','Where families were sent'],[17,'2022 to 2025','Flats rise on part of the cleared land'],[20,'Oct 2025','The render\u2019s tower, over what stands']];
+$('p7').innerHTML=`<section class="xpg sbpg">
  <div class="xk">07 · Storyboard</div>
- <h2 class="xh big">How the installation is encountered</h2>
- <div class="strip">
-  ${fr('01','95','Approach','The render\u2019s tower glows first, as in a sales gallery.')}
-  ${fr('02','105','Walk around','The housing actually built appears in white beside it.')}
-  ${fr('03','76','Look below','Under a ground-level seam: the cleared parcel.')}
-  ${fr('04','4','Go back','The colony of February 2017 rises from the imagery.')}
-  ${fr('05','38','Read the layers','Colours mark its practices: puppetry, magic, music, crafts, acrobatics.')}
-  ${fr('06','64','Leave with the record','The website and archive hold every source.')}
+ <h2 class="xh big">The story, before the film</h2>
+ <div class="sbv">
+  <div class="sbvid"><video id="sbvid" src="${F('a/storyboard.mp4')}" muted loop playsinline preload="auto"></video><span class="sbx">2\u00d7</span></div>
+  <ol class="sbsteps" id="sbsteps">${SB.map((x,i)=>`<li data-t="${x[0]}"><i>${String(i+1).padStart(2,'0')}</i><b>${x[1]}</b><span>${x[2]}</span></li>`).join('')}</ol>
  </div>
- <p class="xnote">For people who make renders, architects, planners and students, and the public renders are made for. Frames are stills from the film, standing in for the proposed display.</p>
+ <p class="sbnote"><b>Why this is the storyboard.</b> Before the model and the film, I cut this 46 second sequence for Review 2 to fix the order of the story: where the eye enters, what appears, what disappears and what is left standing. Each step is one shot, and it set the order the later work builds on. Played here at double speed; the steps light up as it runs. Its figures were an early estimate and have since been revised. Imagery: Esri World Imagery Wayback; U.S. Army Map Service, 1950s.</p>
 </section>`;
+(function(){const v=$('sbvid'),li=[...document.querySelectorAll('#sbsteps li')];if(!v)return;v.playbackRate=1;
+ const tick=()=>{const t=v.currentTime;let k=0;SB.forEach((x,i)=>{if(t>=x[0]*1+0)k=i});li.forEach((e,i)=>e.classList.toggle('on',i===k))};
+ v.addEventListener('timeupdate',tick);
+ li.forEach((e,i)=>e.onclick=()=>{v.currentTime=SB[i][0]+.05;v.play().catch(()=>{})});
+ new MutationObserver(()=>{const vis=!$('p7').classList.contains('hide');if(vis)v.play().catch(()=>{});else v.pause()}).observe($('p7'),{attributes:true,attributeFilter:['class']});
+})();
 
-/* 08 PROOF OF CONCEPT */
-$('p8').innerHTML=`<section class="xpg">
- <div class="xk">08 · Proof of concept</div>
- <h2 class="xh big">What I built, tested and learned</h2>
- <div class="poc">
-  <div class="built">
-   <figure><img src="${st('4')}" alt=""><figcaption><b>The film</b>Two minutes through the model. <a href="#model" data-go="2">Watch it</a></figcaption></figure>
-   <figure><img src="${F('a/sat_t.jpg')}" alt=""><figcaption><b>The website</b>Slider, brief, 17-screen timeline. <a href="#project" data-go="1">Open it</a></figcaption></figure>
-   <figure><img src="${F('a/p_puppets.jpg')}" alt=""><figcaption><b>The archive</b>40 sources and 46 photographs, all credited</figcaption></figure>
-  </div>
-  <div class="tested">
-   <div class="bn"><b>3.64 ha</b><span>cleared ground traced on 2019 imagery, against 5.22 ha in the documents</span></div>
-   <div class="bn"><b>69%</b><span>of the parcel was built surface in the last image before clearance</span></div>
-   <div class="bn"><b>5,420 m²</b><span>footprint of the new block, about 15% of the parcel</span></div>
-   <div class="bn"><b>2,300 to ~4,500</b><span>four household counts of the same colony, 2009 to 2014</span></div>
-   <div class="bn neg"><b>Rejected</b><span>colour classification read rubble as roofs, so I traced by hand and bracketed by date</span></div>
-  </div>
+/* PROOF OF CONCEPT: an introduction placed on page 01, right before the timeline */
+(function(){const tl=document.getElementById('timeline');if(!tl)return;const sec=document.createElement('section');sec.className='pocintro';sec.id='pocintro';
+sec.innerHTML=`<div class="pocin">
+ <div class="xk">Proof of concept</div>
+ <h2 class="xh big">The timeline is the working test</h2>
+ <p class="poclead">Before building the installation, I had to show that its logic works: that a developer\u2019s render and a cleared settlement can be read on one ground, at one scale, with every layer carrying its source. The timeline that follows is that test. Its 17 screens run from 1952 to 2026, each point dated and credited. Each screen is a layer the volumetric display will stack in space.</p>
+ <div class="pocsteps">
+  <div><i>Review 2</i><b>Storyboard</b><span>a 46 second sequence</span></div>
+  <div><i>Review 3</i><b>Film and timeline</b><span>the model in two minutes; 17 screens of record</span></div>
+  <div><i>Next</i><b>Installation</b><span>the same layers, in volume</span></div>
  </div>
-</section>`;
+ <div class="tested">
+  <div class="bn"><b>3.64 ha</b><span>cleared ground traced on 2019 imagery, against 5.22 ha in the documents</span></div>
+  <div class="bn"><b>69%</b><span>of the parcel was built surface in the last image before clearance</span></div>
+  <div class="bn"><b>5,420 m\u00b2</b><span>footprint of the new block, about 15% of the parcel</span></div>
+  <div class="bn"><b>53 claims</b><span>in the register, each sourced, computed or marked as conflicting or unknown</span></div>
+  <div class="bn neg"><b>Rejected</b><span>colour classification read rubble as roofs, so I traced by hand and bracketed by date</span></div>
+ </div>
+ <div class="pocgo">Press \u2192 to step through the timeline</div>
+</div>`;
+tl.parentNode.insertBefore(sec,tl)})();
 
 /* 09 DATA */
 const src=(t,p,pol)=>`<div class="ds"><b>${t}</b><span>${p}</span><em>${pol}</em></div>`;
-$('p9').innerHTML=`<section class="xpg">
- <div class="xk">09 · Data</div>
+$('p8').innerHTML=`<section class="xpg">
+ <div class="xk">08 · Data</div>
  <h2 class="xh big">Sources, provenance and politics</h2>
  <div class="dgrid">
   <div class="dsrc">
@@ -3058,8 +3108,8 @@ $('p9').innerHTML=`<section class="xpg">
 
 /* 10 READINGS */
 const rd=(a,t,w,n,u)=>`<div class="rd"><b>${a}</b><span class="rdT">${u?`<a href="${u}" target="_blank" rel="noopener">${t}</a>`:t}</span><span class="w">${w}</span><em>${n}</em></div>`;
-$('p10').innerHTML=`<section class="xpg">
- <div class="xk">10 · Bibliography</div>
+$('p9').innerHTML=`<section class="xpg">
+ <div class="xk">09 · Bibliography</div>
  <h2 class="xh big">Readings</h2>
  <div class="rgrid">
   ${rd('Ghertner, 2010','Calculating without numbers','Economy and Society 39(2)','Delhi governed without accurate maps or statistics: the gap the model works in.','https://eprints.lse.ac.uk/29713/1/Calculating%20without%20numbers%20%28LSERO%29.pdf')}
@@ -3076,8 +3126,8 @@ $('p10').innerHTML=`<section class="xpg">
 </section>`;
 
 /* 11 NEXT */
-$('p11').innerHTML=`<section class="xpg">
- <div class="xk">11 · Colloquium 3</div>
+$('p10').innerHTML=`<section class="xpg">
+ <div class="xk">10 · Colloquium 3</div>
  <h2 class="xh big">What comes next</h2>
  <div class="nx">
   <div><i>01</i><h3>Build</h3><p>Prototype the volumetric display: Pepper\u2019s ghost over a printed site model first, then a spinning-LED volume, driven by the film\u2019s point data.</p></div>
@@ -3093,29 +3143,31 @@ document.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>
 </script>
 
 <script>/* app.js */
-/* App shell for the presentation: three full-screen pages driven from the keyboard.
+/* App shell for the presentation: ten full-screen pages driven from the keyboard.
    ← →  change page. On page 1 they move through the timeline while it fills the screen;
-        on page 2 they wait while the film plays and advance once it is paused or has ended.
+        on page 2 they move on at any time (the film pauses).
    ↑ ↓  move through the sections of page 1.   Space  plays or pauses the film.
    F    full screen.   1 2 3  jump to a page. */
 (function(){
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const P=[null,$('#p1'),$('#p2'),$('#p3'),$('#p4'),$('#p5'),$('#p6'),$('#p7'),$('#p8'),$('#p9'),$('#p10'),$('#p11')];const NP=11;
+const P=[null,$('#p1'),$('#p2'),$('#p3'),$('#p4'),$('#p5'),$('#p6'),$('#p7'),$('#p8'),$('#p9'),$('#p10')];const NP=10;
 const APP={page:1};window.APP=APP;
-const NAMES=['','The Project','The Model','The Installation','Methods','System','Precedents','Storyboard','Proof of concept','Data','Readings','Next'];const HASH=['','#project','#model','#installation','#methods','#system','#precedents','#storyboard','#proof','#data','#readings','#next'];
+const NAMES=['','The Project','The Model','The Installation','Methods','System','Precedents','Storyboard','Data','Readings','Next'];const HASH=['','#project','#model','#installation','#methods','#system','#precedents','#storyboard','#data','#readings','#next'];
 const gl=$('#gl');if(gl)gl.style.display='none';
 ['#labels','#hsl'].forEach(q=>{const e=$(q);if(e)e.style.display='none'});
 
 /* ── page 2: the film ── */
 const P2=P[2];
 P2.innerHTML=`<div class="filmwrap"><video id="film" src="BtR film v6 1080p.mp4" preload="auto" playsinline disablepictureinpicture></video></div>
- <div class="filmcap" id="filmcap"><div class="cue" id="filmcue" hidden></div></div>
+ <div class="filmcap" id="filmcap"></div><div class="tapcue" id="filmcue">Tap to play</div>
+ <div class="fctl" id="fctl"><button type="button" id="fplay" aria-label="Play">Play</button><button type="button" id="fnext" aria-label="Next slide">Next slide →</button></div>
  <div class="filmbar"><i id="filmprog"></i></div>
  <div class="filmmiss" id="filmmiss" hidden><p>The film could not be found next to this page. Keep <b>BtR film v6 1080p.mp4</b> in the same folder as this file, or choose it here.</p><label class="btn">Choose the film file<input type="file" accept="video/mp4,video/*" id="filmpick" hidden></label></div>`;
 const V=$('#film'),cap=$('#filmcap'),cue=$('#filmcue'),prog=$('#filmprog');
 const playing=()=>!V.paused&&!V.ended;
 function filmState(){const p=playing();P2.classList.toggle('started',V.currentTime>0.3&&!V.ended);P2.classList.toggle('playing',p);P2.classList.toggle('ended',V.ended);
- cue.textContent=V.ended?'→ next':p?'':V.currentTime>0.2?'Paused, Space to resume':'Space to play';
+ cue.textContent=V.ended?'Tap to watch again':p?'':V.currentTime>0.2?'Paused. Tap to resume':'Tap to play';cue.classList.toggle('off',p);
+ const fp=$('#fplay');if(fp){fp.textContent=p?'Pause':V.ended?'Replay':'Play';fp.setAttribute('aria-label',fp.textContent)}
  document.body.classList.toggle('filmplaying',p&&APP.page===2)}
 ['play','pause','ended','seeked','loadeddata'].forEach(ev=>V.addEventListener(ev,filmState));
 V.addEventListener('timeupdate',()=>{if(V.duration)prog.style.width=(V.currentTime/V.duration*100)+'%'});
@@ -3143,13 +3195,14 @@ function fitFilm(){const W=innerWidth,H=innerHeight,ar=(V.videoWidth||1280)/(V.v
  const m=mx&&my?fx+','+fy:mx?fx:my?fy:'none';V.style.webkitMaskImage=V.style.maskImage=m;V.style.webkitMaskComposite=mx&&my?'source-in':'';V.style.maskComposite=mx&&my?'intersect':''}
 addEventListener('resize',fitFilm);V.addEventListener('loadedmetadata',fitFilm);document.addEventListener('fullscreenchange',()=>setTimeout(fitFilm,60));
 function togglePlay(){if(V.ended){V.currentTime=0;V.play();return}if(V.paused)V.play().catch(()=>{});else V.pause()}
-V.addEventListener('click',togglePlay);
+V.addEventListener('click',togglePlay);$('#filmcue').addEventListener('click',togglePlay);
+$('#fplay').onclick=e=>{e.stopPropagation();togglePlay()};$('#fnext').onclick=e=>{e.stopPropagation();V.pause();APP.go(3)};
 
 /* ── pages ── */
 APP.go=function(n){
  if(n<1||n>NP)return;const prev=APP.page;APP.page=n;
  P.forEach((el,i)=>el&&el.classList.toggle('hide',i!==n));
- $$('#pages button').forEach(b=>{if(+b.dataset.p===n)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+ setTimeout(()=>window.markNav&&window.markNav(),0);
  document.body.dataset.page=n;
  $('#pager').textContent=String(n).padStart(2,'0')+' / '+String(NP).padStart(2,'0');
  $('#topshade').classList.toggle('on',n===1&&P[1].scrollTop>40);
@@ -3162,7 +3215,15 @@ APP.go=function(n){
  if(prev!==n)document.title='Behind the Render · '+NAMES[n];
  if(document.activeElement&&document.activeElement!==document.body&&document.activeElement.blur)document.activeElement.blur();
 };
-$$('#pages button').forEach(b=>b.onclick=()=>APP.go(+b.dataset.p));
+function toSec(id){const el=document.getElementById(id),P1=P[1];if(!el)return;if(APP.page!==1)APP.go(1);tlStop();
+ const top=el.getBoundingClientRect().top-P1.getBoundingClientRect().top+P1.scrollTop;P1.scrollTo({top:Math.max(0,Math.round(top)),behavior:'smooth'})}
+window.toSec=toSec;window.markNav=markNav;
+function markNav(){const bs=$$('#pages button');let cur=null;
+ if(APP.page===1){const P1=P[1],mid=P1.getBoundingClientRect().top+innerHeight*.5;const sec=id=>{const e=document.getElementById(id);if(!e)return false;const r=e.getBoundingClientRect();return r.top<=mid&&r.bottom>mid};
+  cur=sec('question')?'question':(sec('pocintro')||sec('timeline'))?'pocintro':'top1'}
+ bs.forEach(b=>{const on=+b.dataset.p===APP.page&&(APP.page!==1||b.dataset.s===cur);if(on)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')})}
+P[1].addEventListener('scroll',()=>{if(APP.page===1)markNav()},{passive:true});
+$$('#pages button').forEach(b=>b.onclick=()=>{const sid=b.dataset.s;if(sid){if(sid==='top1'){APP.go(1);tlStop();P[1].scrollTo({top:0,behavior:'smooth'})}else toSec(sid)}else APP.go(+b.dataset.p);setTimeout(markNav,700)});
 $('#mark').onclick=()=>{APP.go(1);P[1].scrollTo({top:0})};
 $('#mark').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('#mark').click()}};
 $('#keys').innerHTML='← → pages<span></span>↑ ↓ sections<span></span>Space film<span></span>F full screen';
@@ -3187,12 +3248,13 @@ function ptlSet(i){ptlI=Math.max(0,Math.min(PTLN-1,i));const tr=$('#ptltr');if(t
 window.ptlSet=ptlSet;setTimeout(()=>ptlSet(0),0);
 window.presArrow=function(dir){
  if(APP.page===1){if($('#ptltr')){const pt=$('#timeline');if(pt&&inView(pt)){if((dir>0&&ptlI<PTLN-1)||(dir<0&&ptlI>0)){ptlSet(ptlI+dir);return}if(dir<0)return}}const fr=$('#tlf'),T=tlTrack();
-  if(inView(fr)&&tlWin()&&tlWin().tlStep&&!tlWin().tlSlide){if(tlWin().tlStep(dir))return;if(dir>0)APP.go(2);return}
+  const pin=$('#pocintro');if(pin&&inView(pin)){if(dir>0){toSec('timeline');return}toSec('question');return}
+  if(inView(fr)&&tlWin()&&tlWin().tlStep&&!tlWin().tlSlide){if(tlWin().tlStep(dir))return;if(dir>0)APP.go(2);else toSec('pocintro');return}
   if(inView(fr)&&T){const max=T.scrollWidth-T.clientWidth;
    if(tlWin().tlSlide(dir))return;
    if(dir>0){tlStop();APP.go(2)}return}
   tlStop();if(dir>0)APP.go(2);return}
- if(APP.page===2){if(playing())return;APP.go(2+dir);return}
+ if(APP.page===2){if(!V.paused)V.pause();APP.go(2+dir);return}
  if(APP.page>=3){APP.go(APP.page+dir);return}
 };
 function fullscreen(){const d=document;if(d.fullscreenElement){d.exitFullscreen&&d.exitFullscreen()}else{const r=d.documentElement;(r.requestFullscreen||r.webkitRequestFullscreen||function(){}).call(r)}}
@@ -3220,7 +3282,7 @@ window.btrStep=dir=>{tlStop();const P1=P[1],vh=P1.clientHeight,cur=P1.scrollTop,
 
 /* routes */
 const h=(location.hash||'').slice(1);
-{const hi=HASH.indexOf('#'+h);APP.go(h==='film'?2:hi>0?hi:1)}
+{const hi=HASH.indexOf('#'+h);APP.go(h==='film'?2:hi>0?hi:1);if(h==='brief')setTimeout(()=>toSec('question'),300);if(h==='proof'||h==='timeline')setTimeout(()=>toSec('pocintro'),300)}
 filmState();
 })();
 
