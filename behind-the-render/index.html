@@ -925,6 +925,10 @@ body.filmplaying .pager{opacity:.25}
 .sbpg .sbvid video{height:62vh;max-height:none;width:auto;max-width:calc(100vw - 2*var(--m) - 20em)}
 @media (max-height:760px){.sbpg .sbvid video{height:56vh}}
 @media (max-width:900px){.sbpg .sbv{grid-template-columns:1fr}.sbpg .sbvid video{height:auto;width:100%;max-width:100%}}
+/* the menu stays visible on the timeline; the timeline sits just below it */
+body.attl #top{opacity:1!important;pointer-events:auto!important}
+.tlx{padding-top:var(--navh,76px)!important;box-sizing:border-box}
+#tlf{height:calc(100vh - var(--navh,76px))!important;min-height:0!important}
 
 </style>
 <style>/* proof page */
@@ -3237,7 +3241,11 @@ APP.go=function(n){
 };
 function toSec(id){const el=document.getElementById(id);if(!el)return;const n=P.indexOf(el.closest('#p1,#p11'));if(n<1)return;const PP=P[n];if(APP.page!==n)APP.go(n);tlStop();
  const top=el.getBoundingClientRect().top-PP.getBoundingClientRect().top+PP.scrollTop;PP.scrollTo({top:Math.max(0,Math.round(top)),behavior:'smooth'})}
-window.toSec=toSec;window.markNav=markNav;
+window.toSec=toSec;
+/* height of the menu bar, so the timeline can sit just below it */
+function setNavH(){const t=document.getElementById('top');if(!t)return;const b=Math.ceil(t.getBoundingClientRect().bottom);if(b>0)document.documentElement.style.setProperty('--navh',(b+14)+'px')}
+addEventListener('resize',setNavH);setTimeout(setNavH,0);setTimeout(setNavH,800);
+window.markNav=markNav;
 function markNav(){const bs=$$('#pages button');let cur=null;
  const mid=innerHeight*.5,sec=id=>{const e=document.getElementById(id);if(!e)return false;const r=e.getBoundingClientRect();return r.height>0&&r.top<=mid&&r.bottom>mid};
  if(APP.page===1)cur=sec('question')?'question':'top1';
