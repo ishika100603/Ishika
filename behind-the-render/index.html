@@ -919,6 +919,12 @@ body.filmplaying .pager{opacity:.25}
 .sbpg .sbvid video{max-height:62vh}
 .sbpg .sbnote{max-width:none}
 @media (max-height:760px){.sbpg .sbvid video{max-height:56vh}}
+/* storyboard: no gap between video and steps — the video column is as wide as the video */
+.sbpg .sbv{grid-template-columns:auto minmax(18em,1fr);gap:clamp(18px,2.2vw,36px)}
+.sbpg .sbvid{width:auto}
+.sbpg .sbvid video{height:62vh;max-height:none;width:auto;max-width:calc(100vw - 2*var(--m) - 20em)}
+@media (max-height:760px){.sbpg .sbvid video{height:56vh}}
+@media (max-width:900px){.sbpg .sbv{grid-template-columns:1fr}.sbpg .sbvid video{height:auto;width:100%;max-width:100%}}
 
 </style>
 <style>/* proof page */
